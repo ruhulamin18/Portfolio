@@ -14,8 +14,8 @@ const Hero = () => {
 
   const stats = [
     { number: '12+', label: 'Projects Built' },
-    { number: '8+', label: 'Live Demos' },
-    { number: '3.64', label: 'Current CGPA' },
+    { number: '2', label: 'Internship Experiences' },
+    { number: '15+', label: 'Technologies' },
     { number: '360h', label: 'Technical Training' },
   ];
 
