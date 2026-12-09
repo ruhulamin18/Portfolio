@@ -209,35 +209,6 @@ const Projects = () => {
       live: 'https://to-do-list-five-rust.vercel.app/',
     },
 
-    {
-      title: 'Network Topology Design',
-      category: 'Networking',
-      status: 'Cisco lab',
-      description:
-        'Designed and configured an enterprise network topology with routers, multilayer switches, subnetting, VLAN planning, and IP addressing schemes.',
-      tech: ['Networking', 'Cisco', 'Subnetting'],
-      icon: <Globe size={22} />,
-      image:
-        '/images/projects/network-topology.jpg',
-      github: githubProfile,
-      live: null,
-    },
-
-
-    {
-      title: 'Library Management System',
-      category: 'Database Application',
-      status: 'Academic',
-      description:
-        'A database-driven library management system designed to manage books, members, issue-return records, and inventory tracking efficiently.',
-      tech: ['Java', 'MySQL', 'Database Design'],
-      icon: <Globe size={22} />,
-      image:
-        '/images/projects/library-management.jpg',
-      github: githubProfile,
-      live: null,
-    },
-    
   ];
 
   useEffect(() => {
