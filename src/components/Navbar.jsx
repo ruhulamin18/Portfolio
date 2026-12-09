@@ -127,7 +127,9 @@ const Navbar = ({ isDark, onToggleTheme }) => {
             aria-label="Toggle dark mode"
             className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white/80 text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-cyan-300 hover:text-cyan-600 dark:border-white/10 dark:bg-white/10 dark:text-slate-200 dark:hover:text-cyan-300"
           >
-            {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            <span className={`inline-flex transition-transform duration-300 ease-out ${isDark ? 'rotate-90 scale-110' : 'rotate-0 scale-100'}`}>
+              {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            </span>
           </button>
         </div>
 
@@ -138,7 +140,9 @@ const Navbar = ({ isDark, onToggleTheme }) => {
             aria-label="Toggle dark mode"
             className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white/80 text-slate-700 shadow-sm dark:border-white/10 dark:bg-white/10 dark:text-slate-200"
           >
-            {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            <span className={`inline-flex transition-transform duration-300 ease-out ${isDark ? 'rotate-90 scale-110' : 'rotate-0 scale-100'}`}>
+              {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            </span>
           </button>
 
           {/* Mobile Toggle */}

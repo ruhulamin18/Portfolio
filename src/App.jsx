@@ -26,9 +26,39 @@ export default function App() {
     window.localStorage.setItem('theme', isDark ? 'dark' : 'light');
   }, [isDark]);
 
+  const handleToggleTheme = (event) => {
+    const updateTheme = () => setIsDark((value) => !value);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!document.startViewTransition || reduceMotion) {
+      updateTheme();
+      return;
+    }
+
+    const toggleButton = event?.currentTarget;
+    const bounds = toggleButton?.getBoundingClientRect();
+    const x = bounds ? bounds.left + bounds.width / 2 : window.innerWidth / 2;
+    const y = bounds ? bounds.top + bounds.height / 2 : window.innerHeight / 2;
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    document.documentElement.style.setProperty('--theme-transition-x', `${x}px`);
+    document.documentElement.style.setProperty('--theme-transition-y', `${y}px`);
+    document.documentElement.style.setProperty('--theme-transition-radius', `${maxRadius}px`);
+
+    const transition = document.startViewTransition(updateTheme);
+    transition.finished.finally(() => {
+      document.documentElement.style.removeProperty('--theme-transition-x');
+      document.documentElement.style.removeProperty('--theme-transition-y');
+      document.documentElement.style.removeProperty('--theme-transition-radius');
+    });
+  };
+
   return (
     <>
-      <Navbar isDark={isDark} onToggleTheme={() => setIsDark((value) => !value)} />
+      <Navbar isDark={isDark} onToggleTheme={handleToggleTheme} />
 
       <main>
         <Hero />
