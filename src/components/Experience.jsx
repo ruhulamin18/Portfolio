@@ -6,26 +6,47 @@ import {
   BriefcaseBusiness,
   Code2,
   GraduationCap,
-  Sparkles,
 } from 'lucide-react';
 
 const experiences = [
   {
-    role: 'Frontend Developer',
-    organization: 'Self-Learning',
-    period: '2023 - Present',
+    role: 'Frontend Developer Intern',
+    organization: 'CSE Tech, Daffodil International University',
+    period: 'August 2026 – Present',
     icon: Code2,
-    accent: 'text-emerald-600 dark:text-emerald-300',
+    accent: 'text-cyan-600 dark:text-cyan-300',
     points: [
-      'Build responsive websites using React.js and Tailwind CSS.',
-      'Create modern and user-friendly web interfaces.',
-      'Continuously improve frontend development skills.',
+      'Conduct R&D for a project while developing its frontend, building UI components and improving responsive layouts.',
+      'Learn and apply new frontend concepts and tools through hands-on work.',
+    ],
+  },
+  {
+    role: 'Software Development Intern',
+    organization: 'Goinnovior Limited, Mirpur DOHS',
+    period: 'July 2026 – November 2026',
+    icon: BriefcaseBusiness,
+    accent: 'text-blue-600 dark:text-blue-300',
+    points: [
+      'Worked on assigned full-stack projects, contributing to both frontend and backend development.',
+      'Gained practical experience in full-stack application development and professional software engineering workflows.',
+    ],
+  },
+  {
+    role: 'Machine Learning Research Enthusiast',
+    organization: 'Research & Data Analysis',
+    period: '2025 – Present',
+    icon: BrainCircuit,
+    accent: 'text-rose-600 dark:text-rose-300',
+    points: [
+      'Work on machine learning and data analysis projects.',
+      'Apply Logistic Regression for prediction and classification tasks.',
+      'Analyze datasets and evaluate model performance.',
     ],
   },
   {
     role: 'Academic Project Developer',
     organization: 'Academic Projects',
-    period: '2024 - Present',
+    period: '2024 – Present',
     icon: GraduationCap,
     accent: 'text-violet-600 dark:text-violet-300',
     points: [
@@ -35,15 +56,15 @@ const experiences = [
     ],
   },
   {
-    role: 'Machine Learning Research Enthusiast',
-    organization: 'Research & Data Analysis',
-    period: '2025 - Present',
-    icon: BrainCircuit,
-    accent: 'text-rose-600 dark:text-rose-300',
+    role: 'Frontend Developer — Self-Learning',
+    organization: 'Self-Learning',
+    period: '2023 – Present',
+    icon: Code2,
+    accent: 'text-emerald-600 dark:text-emerald-300',
     points: [
-      'Work on machine learning and data analysis projects.',
-      'Apply Logistic Regression for prediction and classification tasks.',
-      'Analyze datasets and evaluate model performance.',
+      'Build responsive websites using React.js and Tailwind CSS.',
+      'Create modern and user-friendly web interfaces.',
+      'Continuously improve frontend development skills.',
     ],
   },
 ];
@@ -82,7 +103,7 @@ const Experience = () => {
         <div className="relative mx-auto max-w-5xl">
           <div className="absolute left-5 top-0 hidden h-full w-px bg-gradient-to-b from-cyan-300 via-slate-200 to-emerald-300 dark:from-cyan-400/40 dark:via-white/10 dark:to-emerald-400/40 md:block" />
 
-          <div className="grid gap-5">
+          <div className="grid gap-4 md:gap-5">
             {experiences.map((item, index) => {
               const Icon = item.icon;
 
@@ -93,32 +114,32 @@ const Experience = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.55, delay: index * 0.08 }}
-                  className="group relative rounded-lg border border-slate-200 bg-white/90 p-5 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400 hover:shadow-xl hover:shadow-cyan-900/10 dark:border-white/10 dark:bg-white/10 dark:shadow-black/20"
+                  className="group relative rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/70 hover:shadow-md hover:shadow-cyan-900/10 dark:border-white/10 dark:bg-slate-900/55 dark:shadow-black/20 sm:p-6"
                 >
-                  <div className="flex flex-col gap-5 md:flex-row md:items-start">
-                    <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 shadow-sm transition-colors group-hover:border-cyan-300 group-hover:bg-cyan-50 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200 dark:group-hover:bg-cyan-400/10">
-                      <Icon size={21} className={item.accent} />
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+                    <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 transition-colors duration-300 group-hover:border-cyan-300/70 group-hover:bg-cyan-50 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200 dark:group-hover:bg-cyan-400/10">
+                      <Icon size={19} strokeWidth={1.8} className={item.accent} />
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                        <div>
-                          <h3 className="text-xl font-bold leading-snug text-slate-950 dark:text-white">
+                      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                        <div className="min-w-0">
+                          <h3 className="text-lg font-bold leading-snug text-slate-950 dark:text-white sm:text-xl">
                             {item.role}
                           </h3>
 
-                          <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400">
-                            <Sparkles size={14} className={item.accent} />
+                          <p className="mt-1.5 flex items-start gap-2 text-sm font-medium leading-relaxed text-cyan-800 dark:text-cyan-200">
+                            <BriefcaseBusiness size={14} strokeWidth={1.8} className={`${item.accent} mt-0.5 shrink-0`} />
                             {item.organization}
                           </p>
                         </div>
 
-                        <span className="w-fit rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+                        <span className="w-fit shrink-0 rounded-full border border-cyan-700/15 bg-cyan-50/80 px-3 py-1 text-[11px] font-semibold tracking-wide text-slate-600 dark:border-cyan-300/15 dark:bg-cyan-300/5 dark:text-slate-300">
                           {item.period}
                         </span>
                       </div>
 
-                      <ul className="mt-4 grid gap-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      <ul className="mt-4 grid gap-2.5 border-t border-slate-200/80 pt-4 text-sm leading-relaxed text-slate-600 dark:border-white/10 dark:text-slate-300">
                         {item.points.map((point) => (
                           <li key={point} className="flex gap-3">
                             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500" />
