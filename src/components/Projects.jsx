@@ -3,6 +3,9 @@ import { motion } from 'framer-motion';
 import PortfolioBackground from './PortfolioBackground';
 import {
   BrainCircuit,
+  Building2,
+  Factory,
+  ShieldCheck,
   Terminal,
   Globe,
   Layers,
@@ -16,7 +19,33 @@ const githubProfile = 'https://github.com/ruhulamin18';
 
 const Projects = () => {
   const projects = [
-    
+    {
+      title: 'BhumiMitro',
+      category: 'FULL STACK / LAND VERIFICATION & GIS',
+      status: 'BILINGUAL PROPTECH',
+      description:
+        'A bilingual (Bangla & English) land record pre-verification and fraud risk assessment platform for Bangladesh, featuring a diagnostic risk scoring engine, chain-of-title genealogy, char/riverine risk radar, QR verification, and dynamic OpenStreetMap navigation.',
+      tech: ['NEXT.JS 15', 'TYPESCRIPT', 'TAILWIND CSS V4', 'OPENSTREETMAP'],
+      icon: <ShieldCheck size={22} />,
+      image:
+        'https://junomaps.com/images/products/example-parcel-map-gis-mapping.jpg',
+      github: 'https://github.com/ruhulamin18/BhumiMitro',
+      live: 'https://bhumi-mitro.vercel.app',
+    },
+    {
+      title: 'Dhaka Smart City Corporation',
+      category: 'FRONTEND / SMART CITY PLATFORM',
+      status: 'BILINGUAL CIVIC TECH',
+      description:
+        'A bilingual (Bangla & English) digital citizen service platform featuring public municipal tools, a Citizen Portal, an Admin Command Portal, QR certificate verification, holding tax calculator, and interactive GIS city mapping.',
+      tech: ['NEXT.JS 15', 'REACT 19', 'TYPESCRIPT', 'TAILWIND CSS V4'],
+      icon: <Building2 size={22} />,
+      image:
+        'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=800&q=80',
+      github: 'https://github.com/ruhulamin18/dhaka-city-corporation',
+      live: 'https://dhaka-city-corporation.vercel.app',
+    },
+
     {
       title: 'AI GitHub Portfolio Analyzer',
       category: 'Full Stack / AI Web Application',
@@ -29,6 +58,19 @@ const Projects = () => {
         'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80',
       github: 'https://github.com/ruhulamin18/ai-github-portfolio-analyzer',
       live: 'https://ai-github-portfolio-analyzer.vercel.app/',
+    },
+    {
+      title: 'Alliance Sourcing BD',
+      category: 'FULL STACK / CORPORATE & B2B WEB APP',
+      status: 'B2B APPAREL SOURCING',
+      description:
+        'A modern, responsive B2B garment sourcing and buying house platform connecting international buyers with Bangladesh apparel manufacturers, showcasing factory capabilities, machinery, product catalogs, and end-to-end production workflows.',
+      tech: ['NEXT.JS', 'REACT 19', 'TYPESCRIPT', 'TAILWIND CSS'],
+      icon: <Factory size={22} />,
+      image:
+        'https://www.tbsnews.net/sites/default/files/styles/infograph/public/images/2023/11/18/rmg.jpg',
+      github: 'https://github.com/ruhulamin18/Alliance-Sourcing-BD',
+      live: 'https://alliance-sourcing-bd-xi.vercel.app',
     },
 
     {
@@ -89,7 +131,7 @@ const Projects = () => {
       tech: ['C', 'OpenGL', '3D Graphics', 'Animation'],
       icon: <Globe size={22} />,
       image:
-        'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=800&q=80',
+        'https://images.unsplash.com/photo-1572815426885-1e9ff44cd130?w=800&q=80',
       github: 'https://github.com/ruhulamin18/MRT-6-Metro-Simulation',
       live: 'https://www.youtube.com/watch?v=kjZAIXfnf2w',
     },
