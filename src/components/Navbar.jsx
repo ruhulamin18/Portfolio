@@ -80,7 +80,7 @@ const Navbar = ({ isDark, onToggleTheme }) => {
             animate={{ opacity: 1, x: 0 }}
             className="group flex items-center"
           >
-            <div className="flex h-12 w-20 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white/90 shadow-lg shadow-cyan-900/10 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan-400 dark:border-white/10 dark:bg-white/10 dark:shadow-black/20">
+            <div className="flex h-12 w-20 items-center justify-center overflow-hidden transition-transform duration-300 group-hover:-translate-y-0.5">
               <img
                 src={logo}
                 alt="Ruhul Amin logo"

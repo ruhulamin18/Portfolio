@@ -33,7 +33,7 @@ const Projects = () => {
       tech: ['NEXT.JS 15', 'TYPESCRIPT', 'TAILWIND CSS V4', 'OPENSTREETMAP'],
       icon: <ShieldCheck size={22} />,
       image:
-        'https://junomaps.com/images/products/example-parcel-map-gis-mapping.jpg',
+        '/images/projects/bhumimitro.jpg',
       github: 'https://github.com/ruhulamin18/BhumiMitro',
       live: 'https://bhumi-mitro.vercel.app',
     },
@@ -46,7 +46,7 @@ const Projects = () => {
       tech: ['NEXT.JS 15', 'REACT 19', 'TYPESCRIPT', 'TAILWIND CSS V4'],
       icon: <Building2 size={22} />,
       image:
-        'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=800&q=80',
+        '/images/projects/dhaka-smart-city.jpg',
       github: 'https://github.com/ruhulamin18/dhaka-city-corporation',
       live: 'https://dhaka-city-corporation.vercel.app',
     },
@@ -59,7 +59,7 @@ const Projects = () => {
       tech: ['React.js', 'Vite', 'Tailwind CSS', 'Framer Motion', 'EmailJS'],
       icon: <Layers size={22} />,
       image:
-        'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80',
+        '/images/projects/personal-portfolio.jpg',
       github: 'https://github.com/ruhulamin18/Portfolio',
       live: 'https://mdruhulamin18.vercel.app',
     },
@@ -73,7 +73,7 @@ const Projects = () => {
       tech: ['React', 'Full Stack', 'Google Gemini AI', 'GitHub API'],
       icon: <BrainCircuit size={22} />,
       image:
-        'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80',
+        '/images/projects/ai-github-analyzer.jpg',
       github: 'https://github.com/ruhulamin18/ai-github-portfolio-analyzer',
       live: 'https://ai-github-portfolio-analyzer.vercel.app/',
     },
@@ -86,7 +86,7 @@ const Projects = () => {
       tech: ['NEXT.JS', 'REACT 19', 'TYPESCRIPT', 'TAILWIND CSS'],
       icon: <Factory size={22} />,
       image:
-        'https://www.tbsnews.net/sites/default/files/styles/infograph/public/images/2023/11/18/rmg.jpg',
+        '/images/projects/alliance-sourcing.jpg',
       github: 'https://github.com/ruhulamin18/Alliance-Sourcing-BD',
       live: 'https://alliance-sourcing-bd-xi.vercel.app',
     },
@@ -100,7 +100,7 @@ const Projects = () => {
       tech: ['React', 'JavaScript', 'Responsive UI', 'Payment Workflows'],
       icon: <Globe size={22} />,
       image:
-        'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80',
+        '/images/projects/purabi-insurance.jpg',
       github: 'https://github.com/ruhulamin18/purabi-insurance-portal',
       live: 'https://purabi-insurance-portal.vercel.app',
     },
@@ -121,7 +121,7 @@ const Projects = () => {
       ],
       icon: <Search size={22} />,
       image:
-        'https://images.unsplash.com/photo-1618477388954-7852f32655ec?w=800&q=80',
+        '/images/projects/github-workspace.jpg',
       github: 'https://github.com/ruhulamin18/github-workspace',
       live: 'https://github-workspace-ruhulamin18.vercel.app/',
     },
@@ -134,7 +134,7 @@ const Projects = () => {
       tech: ['NEXT.JS 16', 'REACT 19', 'TYPESCRIPT', 'TAILWIND CSS 4'],
       icon: <Briefcase size={22} />,
       image:
-        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80',
+        '/images/projects/aaa-future-edge.jpg',
       github: 'https://github.com/ruhulamin18/AAA-Future-Edge',
       live: 'https://aaa-future-edge-olive.vercel.app',
     },
@@ -148,7 +148,7 @@ const Projects = () => {
       tech: ['C', 'OpenGL', '3D Graphics', 'Animation'],
       icon: <Globe size={22} />,
       image:
-        'https://images.unsplash.com/photo-1572815426885-1e9ff44cd130?w=800&q=80',
+        '/images/projects/dhaka-metro-rail.jpg',
       github: 'https://github.com/ruhulamin18/MRT-6-Metro-Simulation',
       live: 'https://www.youtube.com/watch?v=kjZAIXfnf2w',
     },
@@ -162,7 +162,7 @@ const Projects = () => {
       tech: ['HTML', 'CSS', 'Vanilla JavaScript', 'Responsive UI'],
       icon: <Image size={22} />,
       image:
-        'https://images.unsplash.com/photo-1452780212940-6f5c0d14d848?w=800&q=80',
+        '/images/projects/framecraft.jpg',
       github: 'https://github.com/ruhulamin18/CodeAlpha-image-gallery',
       live: 'https://framecraft-image-gallery.vercel.app',
     },
@@ -176,7 +176,7 @@ const Projects = () => {
       tech: ['Python', 'SQLite'],
       icon: <Terminal size={22} />,
       image:
-        'https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=800&q=80',
+        '/images/projects/parking-management.jpg',
       github: 'https://github.com/ruhulamin18/ParkingManagementSystem',
       live: 'https://parkingmanagementsystem-n6wf.onrender.com/',
     },
@@ -190,7 +190,7 @@ const Projects = () => {
       tech: ['Python', 'Flask', 'MySQL'],
       icon: <Terminal size={22} />,
       image:
-        'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80',
+        '/images/projects/student-management.jpg',
       github: 'https://github.com/ruhulamin18/Student-Management-System',
       live: null,
     },
@@ -204,7 +204,7 @@ const Projects = () => {
       tech: ['React', 'JavaScript', 'Responsive UI', 'Local Storage'],
       icon: <Layers size={22} />,
       image:
-        'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=80',
+        '/images/projects/daylist.jpg',
       github: 'https://github.com/ruhulamin18/To-Do-List',
       live: 'https://to-do-list-five-rust.vercel.app/',
     },
@@ -218,7 +218,7 @@ const Projects = () => {
       tech: ['Networking', 'Cisco', 'Subnetting'],
       icon: <Globe size={22} />,
       image:
-        'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80',
+        '/images/projects/network-topology.jpg',
       github: githubProfile,
       live: null,
     },
@@ -233,7 +233,7 @@ const Projects = () => {
       tech: ['Java', 'MySQL', 'Database Design'],
       icon: <Globe size={22} />,
       image:
-        'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&q=80',
+        '/images/projects/library-management.jpg',
       github: githubProfile,
       live: null,
     },
