@@ -7,10 +7,10 @@ import {
   Github,
   Linkedin,
   Send,
-  MessageSquare,
   CheckCircle2,
   AlertCircle,
 } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 
 const Contact = () => {
   const initialFormData = {
@@ -25,7 +25,7 @@ const Contact = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitStatus, setSubmitStatus] = useState('');
 
-  const whatsappNumber = '8801816648095';
+  const whatsappNumber = '8801572965932';
   const emailAddress = 'mdruhulaminridoy18@gmail.com';
 
   const handleSubmit = async (e) => {
@@ -134,7 +134,7 @@ const Contact = () => {
                 className="flex items-center gap-4 group"
               >
                 <div className="w-12 h-12 rounded-lg bg-white border border-slate-200 shadow-sm flex items-center justify-center text-green-500 group-hover:bg-green-600 group-hover:text-white transition-all duration-300 dark:bg-white/10 dark:border-white/10">
-                  <MessageSquare size={20} />
+                  <FaWhatsapp size={22} />
                 </div>
 
                 <div>
@@ -143,7 +143,7 @@ const Contact = () => {
                   </p>
 
                   <p className="text-slate-950 dark:text-white font-medium">
-                    +880 1816-648095
+                    +880 1572-965932
                   </p>
                 </div>
               </a>

@@ -1,15 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  ChevronUp,
   Facebook,
   Github,
   Linkedin,
   Mail,
-  MessageSquare,
   MapPin,
   Phone,
 } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 
 const quickLinks = [
   { label: 'Home', href: '#home' },
@@ -49,18 +48,15 @@ const socialLinks = [
   },
   {
     label: 'WhatsApp',
-    href: 'https://wa.me/8801816648095',
-    icon: MessageSquare,
-    className: 'hover:border-emerald-500 hover:bg-emerald-500 hover:text-white',
+    href: 'https://wa.me/8801572965932',
+    icon: FaWhatsapp,
+    className:
+      'text-[#25D366] hover:border-emerald-500 hover:bg-emerald-500 hover:text-white',
   },
 ];
 
 const Footer = () => {
   const year = new Date().getFullYear();
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <footer className="relative overflow-hidden border-t border-cyan-500/20 bg-slate-950 text-slate-200">
@@ -82,15 +78,6 @@ const Footer = () => {
           className="absolute left-[28%] bottom-6 h-px w-32 bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent"
         />
       </div>
-
-      <button
-        type="button"
-        onClick={scrollToTop}
-        aria-label="Back to top"
-        className="absolute right-6 top-6 z-20 grid h-10 w-10 place-items-center rounded-lg border border-cyan-300/40 bg-slate-900/80 text-cyan-200 shadow-lg shadow-cyan-950/20 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-cyan-300 hover:bg-cyan-500 hover:text-white"
-      >
-        <ChevronUp size={20} />
-      </button>
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="relative py-12 text-center md:py-14">
@@ -148,7 +135,7 @@ const Footer = () => {
               </a>
               <span className="hidden h-3 w-px bg-cyan-400/50 sm:block" />
               <a
-                href="tel:+8801816648095"
+                href="tel:+8801572965932"
                 className="inline-flex items-center gap-2 transition-colors hover:text-cyan-300"
               >
                 <Phone size={13} className="text-cyan-300" />

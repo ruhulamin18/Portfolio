@@ -88,10 +88,40 @@
   .skills-marquee-track:hover {
     animation-play-state: paused;
   }
+
+  .whatsapp-ripple {
+    position: absolute;
+    inset: 0;
+    border: 2px solid #25d366;
+    border-radius: 9999px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .group:hover .whatsapp-ripple {
+    animation: whatsapp-ripple 1.2s ease-out infinite;
+  }
+
+  @keyframes whatsapp-ripple {
+    0% {
+      opacity: 0.65;
+      transform: scale(1);
+    }
+
+    100% {
+      opacity: 0;
+      transform: scale(1.65);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .skills-marquee-track {
+    animation: none;
+  }
+
+  .whatsapp-ripple,
+  .group:hover .whatsapp-ripple {
     animation: none;
   }
 }

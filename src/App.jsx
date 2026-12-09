@@ -10,6 +10,7 @@ import Experience from './components/Experience';
 import Certificates from './components/Certificates';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
+import FloatingActions from './components/FloatingActions';
 
 export default function App() {
   const [isDark, setIsDark] = useState(() => {
@@ -71,6 +72,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <FloatingActions />
     </>
   );
 }
