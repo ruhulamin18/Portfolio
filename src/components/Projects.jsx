@@ -213,9 +213,29 @@ const Projects = () => {
   const closeButtonRef = useRef(null);
   const lastFocusedRef = useRef(null);
 
-  const filterCategories = [
+  const categoryOrder = [
     'All',
-    ...new Set(projects.map((project) => project.filterCategory)),
+    '3D & Simulation',
+    'Academic Systems',
+    'Civic & Land Tech',
+    'Business Platforms',
+    'Portfolio & Creative',
+    'Developer & Productivity Tools',
+  ];
+  const mobileCategoryLabels = {
+    'Academic Systems': 'Academic',
+    'Developer & Productivity Tools': 'Dev & Productivity',
+  };
+  const availableCategories = new Set(
+    projects.map((project) => project.filterCategory)
+  );
+  const filterCategories = [
+    ...categoryOrder.filter(
+      (category) => category === 'All' || availableCategories.has(category)
+    ),
+    ...[...availableCategories].filter(
+      (category) => !categoryOrder.includes(category)
+    ),
   ];
   const visibleProjects =
     activeCategory === 'All'
@@ -308,7 +328,7 @@ const Projects = () => {
         </motion.div>
 
         <div
-          className="mb-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+          className="mb-6 flex flex-wrap items-center justify-center gap-1.5 sm:mb-8 sm:gap-2.5"
           role="group"
           aria-label="Filter projects by category"
         >
@@ -319,6 +339,7 @@ const Projects = () => {
                 ? projects.length
                 : projects.filter((project) => project.filterCategory === category)
                     .length;
+            const mobileLabel = mobileCategoryLabels[category];
 
             return (
               <button
@@ -327,16 +348,23 @@ const Projects = () => {
                 aria-pressed={isActive}
                 aria-label={`${category}: ${projectCount} project${projectCount === 1 ? '' : 's'}`}
                 onClick={() => setActiveCategory(category)}
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 sm:px-5 sm:text-sm ${
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 sm:gap-2 sm:px-4 sm:py-2 sm:text-sm ${
                   isActive
                     ? 'border-cyan-600 bg-cyan-600 text-white shadow-sm shadow-cyan-600/20 dark:border-cyan-400 dark:bg-cyan-400 dark:text-slate-950'
                     : 'border-slate-200 bg-white/80 text-slate-600 hover:border-cyan-400 hover:bg-cyan-50 hover:text-cyan-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-cyan-400/50 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-200'
                 }`}
               >
-                {category}
+                {mobileLabel ? (
+                  <>
+                    <span className="sm:hidden">{mobileLabel}</span>
+                    <span className="hidden sm:inline">{category}</span>
+                  </>
+                ) : (
+                  category
+                )}
                 <span
                   aria-hidden="true"
-                  className={`inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
+                  className={`inline-flex min-w-4 items-center justify-center rounded-full px-1 py-0.5 text-[10px] font-bold leading-none sm:min-w-5 sm:px-1.5 ${
                     isActive
                       ? 'bg-white/20 text-white dark:bg-slate-950/15 dark:text-slate-950'
                       : 'bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-300'
