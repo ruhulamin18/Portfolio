@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -21,6 +22,7 @@ export default function App() {
 
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
+  const activeTransitionRef = useRef(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -36,6 +38,15 @@ export default function App() {
       return;
     }
 
+    if (activeTransitionRef.current) {
+      try {
+        activeTransitionRef.current.skipTransition();
+      } catch {
+        // Ignore if transition has already settled.
+      }
+      activeTransitionRef.current = null;
+    }
+
     const toggleButton = event?.currentTarget;
     const bounds = toggleButton?.getBoundingClientRect();
     const x = bounds ? bounds.left + bounds.width / 2 : window.innerWidth / 2;
@@ -49,16 +60,29 @@ export default function App() {
     document.documentElement.style.setProperty('--theme-transition-y', `${y}px`);
     document.documentElement.style.setProperty('--theme-transition-radius', `${maxRadius}px`);
 
-    const transition = document.startViewTransition(updateTheme);
-    transition.finished.finally(() => {
-      document.documentElement.style.removeProperty('--theme-transition-x');
-      document.documentElement.style.removeProperty('--theme-transition-y');
-      document.documentElement.style.removeProperty('--theme-transition-radius');
-    });
+    try {
+      const transition = document.startViewTransition(updateTheme);
+      activeTransitionRef.current = transition;
+
+      transition.ready?.catch(() => {});
+      transition.updateCallbackDone?.catch(() => {});
+      transition.finished
+        .catch(() => {})
+        .finally(() => {
+          if (activeTransitionRef.current === transition) {
+            activeTransitionRef.current = null;
+          }
+          document.documentElement.style.removeProperty('--theme-transition-x');
+          document.documentElement.style.removeProperty('--theme-transition-y');
+          document.documentElement.style.removeProperty('--theme-transition-radius');
+        });
+    } catch {
+      updateTheme();
+    }
   };
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Navbar isDark={isDark} onToggleTheme={handleToggleTheme} />
 
       <main>
@@ -73,6 +97,6 @@ export default function App() {
 
       <Footer />
       <FloatingActions />
-    </>
+    </MotionConfig>
   );
 }

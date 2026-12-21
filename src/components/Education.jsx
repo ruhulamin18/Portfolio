@@ -10,7 +10,7 @@ import {
 import PortfolioBackground from './PortfolioBackground';
 import diuLogo from '../assets/DIU.png';
 import puthiaLogo from '../assets/Puthia.png';
-import shahjadpurLogo from '../assets/Shahjadpur Govt Collage.png';
+import shahjadpurLogo from '../assets/shahjadpur-govt-college.webp';
 
 const educationItems = [
   {
@@ -103,6 +103,10 @@ const Education = () => {
                       <img
                         src={item.logo}
                         alt={`${item.institution} logo`}
+                        width="64"
+                        height="64"
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-contain"
                       />
                     ) : (

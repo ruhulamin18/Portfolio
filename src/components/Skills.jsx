@@ -19,9 +19,9 @@ import {
   SiReact,
   SiReactrouter,
   SiTailwindcss,
-  SiVscodium,
 } from 'react-icons/si';
 import { FaJava } from 'react-icons/fa6';
+import { VscVscode } from 'react-icons/vsc';
 
 const Skills = () => {
   const skillGroups = [
@@ -53,8 +53,12 @@ const Skills = () => {
       title: 'Tools & Technologies',
       skills: [
         { name: 'Git', icon: SiGit, color: '#F05032' },
-        { name: 'GitHub', icon: SiGithub, color: '#181717' },
-        { name: 'VS Code', icon: SiVscodium, color: '#007ACC' },
+        {
+          name: 'GitHub',
+          icon: SiGithub,
+          iconClassName: 'text-slate-900 dark:text-white',
+        },
+        { name: 'VS Code', icon: VscVscode, color: '#007ACC' },
         { name: 'MySQL', icon: SiMysql, color: '#4479A1' },
         { name: 'React Router', icon: SiReactrouter, color: '#CA4245' },
       ],
@@ -74,26 +78,26 @@ const Skills = () => {
   return (
     <section
       id="skills"
-      className="page-shell py-28 bg-slate-50 relative overflow-hidden dark:bg-slate-950"
+      className="page-shell py-24 sm:py-28 bg-slate-50 relative overflow-hidden dark:bg-slate-950"
     >
       <PortfolioBackground variant="skills" />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-14 sm:mb-16"
         >
           <span className="inline-block px-4 py-2 rounded-full bg-cyan-100 border border-cyan-200 text-cyan-700 text-xs font-bold tracking-widest uppercase mb-6 dark:bg-cyan-400/10 dark:border-cyan-400/30 dark:text-cyan-200">
             My Skills
           </span>
 
-          <h2 className="text-5xl md:text-6xl font-bold text-slate-950 dark:text-white mb-6">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-slate-950 dark:text-white mb-6">
             Technical Skills
           </h2>
 
-          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg">
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-base sm:text-lg">
             Technologies, programming languages, and tools that I use to build
             modern, responsive, and scalable applications.
           </p>
@@ -113,13 +117,18 @@ const Skills = () => {
                 {group.title}
               </h3>
 
-              <div className="flex flex-wrap gap-3">
-                {group.skills.map(({ name, icon: SkillIcon, color }) => (
+              <div className="grid grid-cols-3 gap-3 sm:flex sm:flex-wrap">
+                {group.skills.map(({ name, icon: SkillIcon, color, iconClassName }) => (
                   <span
                     key={name}
-                    className="flex h-20 w-24 flex-col items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2 py-2 text-center text-xs font-semibold leading-tight text-slate-700 transition-all duration-300 hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:text-cyan-200"
+                    className="flex h-20 w-full flex-col items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2 py-2 text-center text-xs font-semibold leading-tight text-slate-700 transition-all duration-300 hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-700 sm:w-24 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-cyan-400/60 dark:hover:bg-cyan-400/15 dark:hover:text-cyan-200"
                   >
-                    <SkillIcon size={26} color={color} aria-hidden="true" />
+                    <SkillIcon
+                      size={26}
+                      color={color}
+                      className={iconClassName}
+                      aria-hidden="true"
+                    />
                     <span>{name}</span>
                   </span>
                 ))}
@@ -141,17 +150,24 @@ const Skills = () => {
 
           <div className="min-w-0 overflow-hidden" aria-label="Technologies I work with">
             <div className="skills-marquee-track flex w-max items-center gap-7 pr-7">
-              {[...allSkills, ...allSkills].map(({ name, icon: SkillIcon, color }, index) => (
-                <div
-                  key={`${name}-${index}`}
-                  className="flex min-w-18 flex-col items-center gap-1.5 text-center"
-                >
-                  <SkillIcon size={34} color={color} aria-hidden="true" />
-                  <span className="text-[10px] font-semibold text-slate-600 dark:text-slate-300">
-                    {name}
-                  </span>
-                </div>
-              ))}
+              {[...allSkills, ...allSkills].map(
+                ({ name, icon: SkillIcon, color, iconClassName }, index) => (
+                  <div
+                    key={`${name}-${index}`}
+                    className="flex min-w-18 flex-col items-center gap-1.5 text-center"
+                  >
+                    <SkillIcon
+                      size={34}
+                      color={color}
+                      className={iconClassName}
+                      aria-hidden="true"
+                    />
+                    <span className="text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                      {name}
+                    </span>
+                  </div>
+                )
+              )}
             </div>
           </div>
         </motion.div>
@@ -161,7 +177,7 @@ const Skills = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="mt-12 p-8 rounded-lg bg-white border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 dark:bg-white/10 dark:border-white/10"
+          className="mt-12 p-6 sm:p-8 rounded-lg bg-white border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 dark:bg-white/10 dark:border-white/10"
         >
           <div className="flex items-center gap-3 mb-5">
             <GraduationCap className="text-cyan-500" size={24} />
@@ -184,19 +200,21 @@ const Skills = () => {
 
           <div className="border-t border-slate-200 pt-6 dark:border-white/10">
             <p className="text-slate-600 dark:text-slate-400 flex items-center gap-2">
-              <Database size={18} className="text-cyan-500" />
+              <Database size={18} className="text-cyan-500 shrink-0" />
               <span className="text-slate-950 dark:text-white font-medium">
                 Daffodil International University
               </span>
             </p>
 
             <p className="text-slate-600 dark:text-slate-400 mt-2">
-              B.Sc. in Computer Science & Engineering (4th Year)
+              B.Sc. in Computer Science &amp; Engineering (4th Year)
             </p>
 
             <p className="text-slate-600 dark:text-slate-400 mt-2">
-              Current CGPA:
-              <span className="text-cyan-500 font-semibold ml-2">3.64</span>
+              SGPA:
+              <span className="text-cyan-600 dark:text-cyan-400 font-semibold ml-2">
+                3.64 out of 4.00
+              </span>
             </p>
 
             <p className="text-slate-600 dark:text-slate-400 mt-2">

@@ -51,7 +51,7 @@ const socialLinks = [
     href: 'https://wa.me/8801572965932',
     icon: FaWhatsapp,
     className:
-      'text-[#25D366] hover:border-emerald-500 hover:bg-emerald-500 hover:text-white',
+      'text-white hover:border-emerald-500 hover:bg-emerald-500 hover:text-white',
   },
 ];
 

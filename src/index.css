@@ -42,6 +42,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   section[id] {
@@ -49,6 +50,7 @@
   }
 
   body {
+    overflow-x: clip;
     @apply bg-slate-50 text-slate-950 antialiased selection:bg-cyan-500/30 selection:text-cyan-950 transition-colors duration-300 dark:bg-slate-950 dark:text-white dark:selection:text-white;
   }
 }
@@ -69,16 +71,6 @@
       linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
     background-size: 44px 44px;
-  }
-
-  .neon-glow {
-    text-shadow:
-      0 0 10px rgba(59, 130, 246, 0.5),
-      0 0 20px rgba(59, 130, 246, 0.3);
-  }
-
-  .neon-border {
-    box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
   }
 
   .skills-marquee-track {
